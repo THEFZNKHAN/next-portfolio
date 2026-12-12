@@ -1,69 +1,258 @@
-import Image from "next/image";
+import { ArrowLink } from "@/components/ArrowLink";
+import { MapBackdrop } from "@/components/MapBackdrop";
+import { Nav } from "@/components/Nav";
+import { Section } from "@/components/Section";
+import { achievements, education, experience, person, projects, skills, stats } from "@/data/profile";
+
+const btn =
+  "inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-medium transition-colors";
+const btnPrimary = `${btn} bg-fg text-bg hover:bg-white`;
+const btnGhost = `${btn} border border-line-strong text-fg hover:border-fg`;
+
+const linkedin = person.links.find((l) => l.label === "LinkedIn")!.href;
+const contactHref = person.email ? `mailto:${person.email}` : linkedin;
+const contactExternal = !person.email;
+
+const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
+function SocialLinks({ all = false }: { all?: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+      {person.links.filter((l) => all || l.primary).map((l) => (
+        <ArrowLink key={l.href} href={l.href} me>
+          {l.label}
+        </ArrowLink>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+      >
+        Skip to content
+      </a>
+
+      <div id="top" className="relative isolate">
+        <MapBackdrop />
+        <Nav />
+
+        <main id="main" className="mx-auto max-w-5xl px-6">
+          <section
+            aria-label="Introduction"
+            className="flex min-h-[calc(100svh-4rem)] flex-col justify-end pt-[46svh] pb-10 md:pt-24"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            <h1 className="text-[clamp(3.25rem,11vw,7.5rem)] leading-[0.92] font-semibold tracking-[-0.045em] text-fg">
+              {person.name}
+              <span className="sr-only"> — {person.role}</span>
+            </h1>
+
+            <p className="rise mt-6 text-xl text-fg sm:text-2xl" style={delay(1)}>
+              {person.headline}
+            </p>
+
+            <p className="rise mt-4 max-w-[34rem] text-base leading-relaxed text-muted sm:text-lg" style={delay(2)}>
+              {person.pitch}
+            </p>
+
+            <div className="rise mt-9 flex flex-wrap items-center gap-x-3 gap-y-5" style={delay(3)}>
+              {person.resume ? (
+                <a href={person.resume} className={btnPrimary}>
+                  Download resume
+                </a>
+              ) : (
+                <a
+                  href={contactHref}
+                  {...(contactExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={btnPrimary}
+                >
+                  Get in touch
+                </a>
+              )}
+              <a href="#projects" className={btnGhost}>
+                See projects
+              </a>
+              <div className="w-full sm:w-auto sm:pl-3">
+                <SocialLinks />
+              </div>
+            </div>
+
+            <dl className="rise mt-14 grid grid-cols-3 gap-x-6 gap-y-6 border-t border-line pt-6 sm:max-w-2xl" style={delay(4)}>
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-1 text-sm text-muted">{s.label}</dt>
+                  <dd className="text-3xl font-medium tracking-tight tabular-nums">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <Section id="experience" title="Experience">
+            <ol className="space-y-14">
+              {experience.map((job, j) => (
+                <li key={job.company}>
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                    <h3 className="text-lg font-medium">
+                      {job.company}
+                      {job.location && <span className="ml-2 text-sm font-normal text-muted">{job.location}</span>}
+                    </h3>
+                    <p className="shrink-0 font-mono text-xs text-muted">{job.span}</p>
+                  </div>
+                  {job.note && <p className="mt-1 text-sm text-subtle">{job.note}</p>}
+
+                  <ol className="mt-6 space-y-8 border-l border-line pl-6">
+                    {job.roles.map((r, i) => {
+                      const current = j === 0 && i === 0;
+                      return (
+                        <li key={r.title + r.period} className="relative">
+                          <span
+                            aria-hidden="true"
+                            className={`absolute top-[7px] -left-[28px] size-[9px] rounded-full border ${
+                              current
+                                ? "border-fg bg-fg shadow-[0_0_0_4px_rgb(237_237_237/0.12)]"
+                                : "border-muted bg-bg"
+                            }`}
+                          />
+                          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                            <p className="font-medium text-fg">{r.title}</p>
+                            {job.roles.length > 1 && <p className="shrink-0 font-mono text-xs text-muted">{r.period}</p>}
+                          </div>
+                          <ul className="mt-2 space-y-2 text-[15px] leading-relaxed text-muted">
+                            {r.points.map((p) => (
+                              <li key={p}>{p}</li>
+                            ))}
+                          </ul>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-16 border-t border-line pt-8">
+              <h3 className="text-sm text-muted">Education</h3>
+              <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <p className="text-lg font-medium">{education.school}</p>
+                <p className="shrink-0 font-mono text-xs text-muted">{education.period}</p>
+              </div>
+              <p className="mt-1 text-[15px] text-muted">
+                {education.degree}, {education.note}
+              </p>
+            </div>
+          </Section>
+
+          <Section id="projects" title="Projects">
+            <ul>
+              {projects.map((p) => (
+                <li key={p.name} className="border-b border-line py-8 first:pt-0">
+                  <article>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <h3 className="text-lg font-medium text-fg">{p.name}</h3>
+                      {p.badge && (
+                        <span className="rounded-full border border-line-strong px-2.5 py-0.5 text-xs text-subtle">
+                          {p.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 max-w-[38rem] text-[15px] leading-relaxed text-muted">{p.summary}</p>
+                    <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <ul className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-subtle" aria-label="Tech stack">
+                        {p.stack.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                      {p.links.length > 0 && (
+                        <div className="flex gap-5 text-sm">
+                          {p.links.map((l) => (
+                            <ArrowLink key={l.href} href={l.href}>
+                              {l.label}
+                              <span className="sr-only"> — {p.name}</span>
+                            </ArrowLink>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-sm text-muted">
+              More work on{" "}
+              <ArrowLink href={person.links[0].href} className="text-fg">
+                GitHub
+              </ArrowLink>
+            </p>
+          </Section>
+
+          <Section id="skills" title="Skills">
+            <dl className="divide-y divide-line">
+              {skills.map((s) => (
+                <div key={s.group} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[140px_1fr] sm:gap-6">
+                  <dt className="text-sm leading-6 text-muted">{s.group}</dt>
+                  <dd className="text-[15px] leading-6 text-subtle">{s.items.join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+
+          <Section id="achievements" title="Achievements">
+            <ul className="divide-y divide-line">
+              {achievements.map((a) => (
+                <li key={a.title} className="flex items-baseline justify-between gap-6 py-4 first:pt-0">
+                  <div>
+                    <p className="font-medium text-fg">{a.title}</p>
+                    <p className="mt-1 text-[15px] text-muted">{a.detail}</p>
+                  </div>
+                  <p className="shrink-0 font-mono text-xs text-muted">{a.year}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-28 sm:py-40">
+            <h2 id="contact-title" className="max-w-2xl text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
+              Let&rsquo;s build something that works
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              Have a role, a project or a hard problem? The fastest way to reach me is{" "}
+              {person.email ? "email" : "LinkedIn"}. I reply to every message.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-5">
+              <a
+                href={contactHref}
+                {...(contactExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className={btnPrimary}
+              >
+                {person.email ? person.email : "Message me on LinkedIn"}
+              </a>
+              {person.resume && (
+                <a href={person.resume} className={btnGhost}>
+                  Download resume
+                </a>
+              )}
+              <div className="w-full sm:w-auto sm:pl-3">
+                <SocialLinks all />
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-8 text-sm text-muted">
+          <p>© 2026 {person.name} ({person.handle.toLowerCase()})</p>
+          <p className="hidden text-xs sm:block">Map data © OpenStreetMap contributors</p>
+          <a href="#top" className="transition-colors hover:text-fg">
+            Back to top
           </a>
         </div>
-      </main>
-    </div>
+      </footer>
+    </>
   );
 }

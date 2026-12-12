@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: #0a0a0a;
+  --color-surface: #101010;
+  --color-line: #1f1f1f;
+  --color-line-strong: #2e2e2e;
+  --color-muted: #8f8f8f;
+  --color-subtle: #b4b4b4;
+  --color-fg: #ededed;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #ededed;
+  color: #0a0a0a;
+}
+
+:focus-visible {
+  outline: 2px solid #ededed;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Hero entrance: content rises in, map settles from a slight zoom. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+
+.settle {
+  animation: settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Map: the image covers the hero (like object-fit: cover) and fades out at the bottom. */
+.map {
+  inset: 0 0 auto 0;
+  height: 100svh;
+  min-height: 640px;
+  mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
+}
+
+.map-box {
+  position: absolute;
+  inset: 0;
+}
+
+.map-vignette {
+  background:
+    radial-gradient(ellipse at 70% 35%, transparent 0%, #0a0a0a 85%),
+    linear-gradient(to right, #0a0a0a 0%, rgb(10 10 10 / 0.4) 50%, transparent 100%);
+}
+
+@media (orientation: portrait) {
+  .map-vignette {
+    background:
+      radial-gradient(ellipse at 60% 30%, transparent 0%, #0a0a0a 85%),
+      linear-gradient(to right, #0a0a0a 0%, rgb(10 10 10 / 0.7) 50%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .settle {
+    animation: none;
+  }
 }
