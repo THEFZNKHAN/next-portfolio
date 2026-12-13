@@ -122,7 +122,7 @@ export default function Home() {
                             <p className="font-medium text-fg">{r.title}</p>
                             {job.roles.length > 1 && <p className="shrink-0 font-mono text-xs text-muted">{r.period}</p>}
                           </div>
-                          <ul className="mt-2 space-y-2 text-[15px] leading-relaxed text-muted">
+                          <ul className="mt-2 space-y-1 text-[15px] leading-relaxed text-muted">
                             {r.points.map((p) => (
                               <li key={p}>{p}</li>
                             ))}
@@ -152,23 +152,17 @@ export default function Home() {
               {projects.map((p) => (
                 <li key={p.name} className="border-b border-line py-8 first:pt-0">
                   <article>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                      <h3 className="text-lg font-medium text-fg">{p.name}</h3>
-                      {p.badge && (
-                        <span className="rounded-full border border-line-strong px-2.5 py-0.5 text-xs text-subtle">
-                          {p.badge}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-2 max-w-[38rem] text-[15px] leading-relaxed text-muted">{p.summary}</p>
-                    <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                      <ul className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-subtle" aria-label="Tech stack">
-                        {p.stack.map((t) => (
-                          <li key={t}>{t}</li>
-                        ))}
-                      </ul>
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <h3 className="text-lg font-medium text-fg">{p.name}</h3>
+                        {p.badge && (
+                          <span className="rounded-full border border-line-strong px-2.5 py-0.5 text-xs text-subtle">
+                            {p.badge}
+                          </span>
+                        )}
+                      </div>
                       {p.links.length > 0 && (
-                        <div className="flex gap-5 text-sm">
+                        <div className="flex shrink-0 gap-5 text-sm">
                           {p.links.map((l) => (
                             <ArrowLink key={l.href} href={l.href}>
                               {l.label}
@@ -178,6 +172,12 @@ export default function Home() {
                         </div>
                       )}
                     </div>
+                    <p className="mt-2 max-w-[42rem] text-[15px] leading-relaxed text-muted">{p.summary}</p>
+                    <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-subtle" aria-label="Tech stack">
+                      {p.stack.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
                   </article>
                 </li>
               ))}
@@ -215,7 +215,7 @@ export default function Home() {
             </ul>
           </Section>
 
-          <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-28 sm:py-40">
+          <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-20 sm:py-32">
             <h2 id="contact-title" className="max-w-2xl text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
               Let&rsquo;s build something that works
             </h2>

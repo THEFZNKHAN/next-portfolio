@@ -53,8 +53,8 @@ export const person = {
 
 export const stats = [
   { value: "14+", label: "Projects shipped" },
-  { value: "800+", label: "LeetCode problems solved" },
-  { value: "9.17", label: "CGPA, B.Tech CSE" },
+  { value: "800+", label: "LeetCode problems" },
+  { value: "9.17", label: "CGPA" },
 ];
 
 export type Role = { title: string; period: string; points: string[] };
@@ -195,7 +195,9 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "AI", items: ["Google Vertex AI", "RAG"] },
 ];
 
-export const achievements: { title: string; detail: string; year: string }[] = [
+// Newest first; "Ongoing" sits with the current year. `certification` marks
+// credentials (shown with their issuer, and typed as credentials in the JSON-LD).
+export const achievements: { title: string; detail: string; year: string; certification?: boolean }[] = [
   {
     title: "Research paper accepted",
     detail: "Deterministic Problem Variant Generation for Adaptive Coding Practice Platforms",
@@ -207,13 +209,13 @@ export const achievements: { title: string; detail: string; year: string }[] = [
     year: "2024–25",
   },
   { title: "800+ problems on LeetCode", detail: "Data structures and algorithms practice", year: "Ongoing" },
+  { title: "AWS Cloud Technical Essentials", detail: "Certification by Amazon Web Services", year: "2024", certification: true },
+  { title: "Oracle Certified Foundations Associate, SQL", detail: "Certification by Oracle", year: "2024", certification: true },
   {
     title: "HackSquad 2023 — Top 20 of 2,100+",
     detail: "Also a Hacktoberfest contributor the same year",
     year: "2023",
   },
-  { title: "AWS Cloud Technical Essentials", detail: "Certification", year: "2024" },
-  { title: "Oracle Certified Foundations Associate, SQL", detail: "Certification", year: "2024" },
 ];
 
 export const education = {

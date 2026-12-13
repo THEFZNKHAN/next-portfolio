@@ -84,9 +84,9 @@ const jsonLd = {
       worksFor: { "@type": "Organization", name: experience[0].company },
       alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
       hasCredential: achievements
-        .filter((a) => a.detail === "Certification")
+        .filter((a) => a.certification)
         .map((a) => ({ "@type": "EducationalOccupationalCredential", name: a.title })),
-      award: achievements.filter((a) => a.detail !== "Certification").map((a) => a.title),
+      award: achievements.filter((a) => !a.certification).map((a) => a.title),
       homeLocation: {
         "@type": "Place",
         address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressCountry: "IN" },
