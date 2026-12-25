@@ -56,6 +56,10 @@ export default function Home() {
               {person.headline}
             </p>
 
+            <p className="rise mt-2 text-sm text-muted" style={delay(1)}>
+              {person.location}
+            </p>
+
             <p className="rise mt-4 max-w-[34rem] text-base leading-relaxed text-muted sm:text-lg" style={delay(2)}>
               {person.pitch}
             </p>

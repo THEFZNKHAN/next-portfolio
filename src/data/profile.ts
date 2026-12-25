@@ -6,7 +6,7 @@ export const site = {
   title: "Faizan Khan",
   // Keep under ~160 characters so search results show it whole.
   description:
-    "Faizan Khan is a software engineer and pod lead at WhatBytes. He builds and scales full stack products with Django, Next.js and TypeScript on AWS.",
+    "Faizan Khan is a full stack engineer and pod lead at WhatBytes, based in New Delhi. He builds AI, fintech, IoT and SaaS products with Django and Next.js.",
   // Bump when the content changes; feeds the sitemap and structured data.
   updated: "2026-12-25",
   twitter: "@THEFZNKHAN",

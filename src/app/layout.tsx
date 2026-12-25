@@ -20,7 +20,11 @@ export const metadata: Metadata = {
   keywords: site.keywords,
   authors: [{ name: person.name, url: site.url }],
   creator: person.name,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    // Points AI search tools at the plain-text profile.
+    types: { "text/plain": [{ url: "/llms.txt", title: "Profile for AI search tools" }] },
+  },
   openGraph: {
     type: "profile",
     url: "/",
@@ -78,15 +82,38 @@ const jsonLd = {
       alternateName: [person.fullName, person.handle, person.handle.toLowerCase()],
       url: site.url,
       image: `${site.url}/opengraph-image`,
-      email: person.email ? `mailto:${person.email}` : undefined,
-      jobTitle: person.headline,
+      email: person.email || undefined,
+      jobTitle: experience[0].roles[0].title,
       description: person.pitch,
-      worksFor: { "@type": "Organization", name: experience[0].company },
-      alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
-      hasCredential: achievements
-        .filter((a) => a.certification)
-        .map((a) => ({ "@type": "EducationalOccupationalCredential", name: a.title })),
-      award: achievements.filter((a) => !a.certification).map((a) => a.title),
+      worksFor: { "@type": "Organization", name: experience[0].company, url: "https://www.whatbytes.com/" },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: education.school,
+        address: { "@type": "PostalAddress", addressLocality: "Greater Noida", addressCountry: "IN" },
+      },
+      hasCredential: [
+        {
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "degree",
+          name: education.degree,
+          educationalLevel: "Bachelor",
+          recognizedBy: { "@type": "CollegeOrUniversity", name: education.school },
+        },
+        ...achievements
+          .filter((a) => a.certification)
+          .map((a) => ({
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "certificate",
+            name: a.title,
+            recognizedBy: { "@type": "Organization", name: a.detail.replace("Certification by ", "") },
+          })),
+      ],
+      award: achievements
+        .filter((a) => !a.certification && !a.title.includes("LeetCode"))
+        .map((a) => `${a.title}: ${a.detail}`),
+      subjectOf: person.resume
+        ? { "@type": "DigitalDocument", name: `${person.fullName} resume`, url: `${site.url}${person.resume}`, encodingFormat: "application/pdf" }
+        : undefined,
       homeLocation: {
         "@type": "Place",
         address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressCountry: "IN" },
