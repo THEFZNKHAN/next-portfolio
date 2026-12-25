@@ -113,3 +113,14 @@ body {
     scroll-padding-top: 5rem;
   }
 }
+
+/* Short screens, like a phone on its side: the hero starts under the header
+   instead of being pushed down, and the map covers the taller hero. */
+@custom-variant short (@media (max-height: 30rem));
+
+@media (max-height: 30rem) {
+  .map {
+    height: 44rem;
+    min-height: 0;
+  }
+}

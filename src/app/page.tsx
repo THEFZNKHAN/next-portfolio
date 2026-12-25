@@ -45,9 +45,9 @@ export default function Home() {
         <main id="main" className="mx-auto max-w-5xl px-6">
           <section
             aria-label="Introduction"
-            className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pt-[22svh] pb-8 sm:min-h-[calc(100svh-4rem)] sm:pt-[46svh] sm:pb-10 md:pt-24"
+            className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pt-[22svh] pb-8 sm:min-h-[calc(100svh-4rem)] sm:pt-[46svh] sm:pb-10 md:pt-24 short:min-h-0 short:justify-start short:pt-8 short:pb-12"
           >
-            <h1 className="text-[clamp(3.25rem,11vw,7.5rem)] leading-[0.92] font-semibold tracking-[-0.03em] text-fg">
+            <h1 className="text-[clamp(2.5rem,11vw,7.5rem)] leading-[0.92] font-semibold tracking-[-0.03em] text-fg min-[360px]:text-[clamp(3.25rem,11vw,7.5rem)]">
               {person.name}
               <span className="sr-only"> — {person.role}</span>
             </h1>

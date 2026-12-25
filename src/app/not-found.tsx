@@ -18,7 +18,7 @@ export default function NotFound() {
         </Link>
       </header>
 
-      <main className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-5xl flex-col justify-end px-6 pb-24">
+      <main className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-5xl flex-col justify-end px-6 pb-24 short:min-h-0 short:justify-start short:pt-12 short:pb-12">
         <p className="font-mono text-sm text-muted">404</p>
         <h1 className="mt-4 text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.03em] text-fg">
           Page not found
