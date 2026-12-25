@@ -20,7 +20,7 @@ export default function NotFound() {
 
       <main className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-5xl flex-col justify-end px-6 pb-24">
         <p className="font-mono text-sm text-muted">404</p>
-        <h1 className="mt-4 text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-fg">
+        <h1 className="mt-4 text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.03em] text-fg">
           Page not found
         </h1>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">

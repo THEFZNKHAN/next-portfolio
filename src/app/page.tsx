@@ -45,9 +45,9 @@ export default function Home() {
         <main id="main" className="mx-auto max-w-5xl px-6">
           <section
             aria-label="Introduction"
-            className="flex min-h-[calc(100svh-4rem)] flex-col justify-end pt-[46svh] pb-10 md:pt-24"
+            className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pt-[22svh] pb-8 sm:min-h-[calc(100svh-4rem)] sm:pt-[46svh] sm:pb-10 md:pt-24"
           >
-            <h1 className="text-[clamp(3.25rem,11vw,7.5rem)] leading-[0.92] font-semibold tracking-[-0.045em] text-fg">
+            <h1 className="text-[clamp(3.25rem,11vw,7.5rem)] leading-[0.92] font-semibold tracking-[-0.03em] text-fg">
               {person.name}
               <span className="sr-only"> — {person.role}</span>
             </h1>
@@ -77,16 +77,17 @@ export default function Home() {
               <a href="#projects" className={btnGhost}>
                 See projects
               </a>
-              <div className="w-full sm:w-auto sm:pl-3">
-                <SocialLinks />
-              </div>
             </div>
 
-            <dl className="rise mt-14 grid grid-cols-3 gap-x-6 gap-y-6 border-t border-line pt-6 sm:max-w-2xl" style={delay(4)}>
+            <div className="rise mt-6" style={delay(4)}>
+              <SocialLinks />
+            </div>
+
+            <dl className="rise mt-8 grid grid-cols-3 gap-x-4 border-t border-line pt-6 sm:mt-12 sm:max-w-2xl sm:gap-x-6" style={delay(5)}>
               {stats.map((s) => (
                 <div key={s.label} className="flex flex-col-reverse justify-end">
                   <dt className="mt-1 text-sm text-muted">{s.label}</dt>
-                  <dd className="text-3xl font-medium tracking-tight tabular-nums">{s.value}</dd>
+                  <dd className="text-3xl font-medium tabular-nums">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -112,10 +113,8 @@ export default function Home() {
                         <li key={r.title + r.period} className="relative">
                           <span
                             aria-hidden="true"
-                            className={`absolute top-[7px] -left-[28px] size-[9px] rounded-full border ${
-                              current
-                                ? "border-fg bg-fg shadow-[0_0_0_4px_rgb(237_237_237/0.12)]"
-                                : "border-muted bg-bg"
+                            className={`absolute top-2 -left-7 size-2 rounded-full border ${
+                              current ? "border-fg bg-fg" : "border-muted bg-bg"
                             }`}
                           />
                           <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
@@ -156,9 +155,7 @@ export default function Home() {
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                         <h3 className="text-lg font-medium text-fg">{p.name}</h3>
                         {p.badge && (
-                          <span className="rounded-full border border-line-strong px-2.5 py-0.5 text-xs text-subtle">
-                            {p.badge}
-                          </span>
+                          <span className="text-sm text-muted">{p.badge}</span>
                         )}
                       </div>
                       {p.links.length > 0 && (
@@ -218,38 +215,37 @@ export default function Home() {
           </Section>
 
           <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-20 sm:py-32">
-            <h2 id="contact-title" className="max-w-2xl text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
-              Let&rsquo;s build something that works
+            <h2 id="contact-title" className="max-w-2xl text-4xl font-medium sm:text-6xl sm:tracking-[-0.03em]">
+              Get in touch
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Have a role, a project or a hard problem? The fastest way to reach me is{" "}
-              {person.email ? "email" : "LinkedIn"}. I reply to every message.
+              For a role, a project or a hard problem, the fastest way to reach me is {person.email ? "email" : "LinkedIn"}
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-5">
+            <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <a
                 href={contactHref}
                 {...(contactExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={btnPrimary}
+                className={`${btnPrimary} w-full sm:w-auto`}
               >
                 {person.email ? person.email : "Message me on LinkedIn"}
               </a>
               {person.resume && (
-                <a href={person.resume} download className={btnGhost}>
+                <a href={person.resume} download className={`${btnGhost} w-full sm:w-auto`}>
                   Download resume
                 </a>
               )}
-              <div className="w-full sm:w-auto sm:pl-3">
-                <SocialLinks all />
-              </div>
+            </div>
+            <div className="mt-6">
+              <SocialLinks all />
             </div>
           </section>
         </main>
       </div>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-8 text-sm text-muted">
+        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {person.name} ({person.handle.toLowerCase()})</p>
-          <p className="hidden text-xs sm:block">Map data © OpenStreetMap contributors</p>
+          <p className="text-xs">Map data © OpenStreetMap contributors</p>
           <a href="#top" className="transition-colors hover:text-fg">
             Back to top
           </a>
