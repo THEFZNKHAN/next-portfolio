@@ -67,7 +67,8 @@ const jsonLd = {
       url: site.url,
       name: site.title,
       description: site.description,
-      dateModified: site.updated,
+      // Google asks for a full date-time here; the bare date in site.updated is flagged.
+      dateModified: `${site.updated}T00:00:00+05:30`,
       inLanguage: "en",
       mainEntity: { "@id": personId },
       isPartOf: { "@id": `${site.url}/#website` },
