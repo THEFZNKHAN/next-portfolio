@@ -34,7 +34,8 @@ export function GET() {
     ...projects.map((p) => {
       const link = p.links[0];
       const name = link ? `[${p.name}](${link.href})` : p.name;
-      return `- ${name}: ${p.summary}. Stack: ${p.stack.join(", ")}`;
+      const stack = p.stack.length > 0 ? ` Stack: ${p.stack.join(", ")}` : "";
+      return `- ${name}: ${p.summary}.${stack}`;
     }),
     "",
     "## Skills",

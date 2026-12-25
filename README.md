@@ -7,7 +7,7 @@ Personal site of Faizan Khan. It is a dark, monochrome, single-page Next.js site
 All copy and data live in `src/data/profile.ts`: experience, projects, skills, achievements and links.
 
 - **Email:** set `person.email` to show the email buttons.
-- **Resume:** put the PDF at `public/resume.pdf`, then set `person.resume = "/resume.pdf"`. This shows the Resume buttons in the nav, hero and contact sections.
+- **Resume:** the public PDF is `public/resume.pdf` and has no phone number. The version with a phone number stays in `doc/`. `person.resume = "/resume.pdf"` shows the Resume buttons.
 - **Domain:** change `site.url` if you move off `thefznkhan.vercel.app`. The canonical URL, sitemap, robots and JSON-LD all read it.
 
 ## Develop

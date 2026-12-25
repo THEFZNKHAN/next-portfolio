@@ -71,6 +71,7 @@ export function Nav() {
             <li>
               <a
                 href={person.resume}
+                download
                 className="ml-2 inline-flex h-9 items-center rounded-full bg-fg px-4 font-medium text-bg transition-colors hover:bg-white"
               >
                 Resume

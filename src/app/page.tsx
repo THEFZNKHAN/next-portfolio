@@ -62,7 +62,7 @@ export default function Home() {
 
             <div className="rise mt-9 flex flex-wrap items-center gap-x-3 gap-y-5" style={delay(3)}>
               {person.resume ? (
-                <a href={person.resume} className={btnPrimary}>
+                <a href={person.resume} download className={btnPrimary}>
                   Download resume
                 </a>
               ) : (
@@ -173,11 +173,13 @@ export default function Home() {
                       )}
                     </div>
                     <p className="mt-2 max-w-[42rem] text-[15px] leading-relaxed text-muted">{p.summary}</p>
-                    <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-subtle" aria-label="Tech stack">
-                      {p.stack.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
+                    {p.stack.length > 0 && (
+                      <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-subtle" aria-label="Tech stack">
+                        {p.stack.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                    )}
                   </article>
                 </li>
               ))}
@@ -232,7 +234,7 @@ export default function Home() {
                 {person.email ? person.email : "Message me on LinkedIn"}
               </a>
               {person.resume && (
-                <a href={person.resume} className={btnGhost}>
+                <a href={person.resume} download className={btnGhost}>
                   Download resume
                 </a>
               )}

@@ -6,9 +6,9 @@ export const site = {
   title: "Faizan Khan",
   // Keep under ~160 characters so search results show it whole.
   description:
-    "Faizan Khan is a full stack engineer and pod lead at WhatBytes, building with Next.js, React, Node.js, Django and the cloud. See his projects and experience.",
+    "Faizan Khan is a software engineer and pod lead at WhatBytes. He builds and scales full stack products with Django, Next.js and TypeScript on AWS.",
   // Bump when the content changes; feeds the sitemap and structured data.
-  updated: "2026-12-13",
+  updated: "2026-12-25",
   twitter: "@THEFZNKHAN",
   keywords: [
     "Faizan Khan",
@@ -36,11 +36,11 @@ export const person = {
   headline: "Software Engineer & Pod Lead at WhatBytes",
   location: "New Delhi, India",
   pitch:
-    "I build production systems end to end: Django and Node.js backends, Next.js frontends, cloud deployments, and AI features that hold up with real users",
+    "I build and scale AI, fintech, IoT and SaaS products, and lead teams hands-on across backend, frontend and cloud",
   // Set to a real address to show the Email buttons. Empty hides them.
   email: "fkhan20040@gmail.com",
-  // Put the PDF at public/resume.pdf, then set this to "/resume.pdf". Null hides the buttons.
-  resume: null as string | null,
+  // Public resume has no phone number. The phone version stays in doc/.
+  resume: "/resume.pdf" as string | null,
   // `primary` links also show in the hero; all links show in Contact and the footer.
   links: [
     { label: "GitHub", href: "https://github.com/thefznkhan", primary: true },
@@ -70,48 +70,62 @@ export const experience: Job[] = [
         title: "Software Engineer & Pod Lead",
         period: "Sep 2026 — Present",
         points: [
-          "Built an AI technician guide on Google Vertex AI with retrieval-augmented generation",
+          "Lead engineering on 5–6 products at once, owning code review and releases while building in Django and Next.js",
+          "Eliminated about 509,000 redundant PostgreSQL writes an hour and fixed a 2-minute production query with a partial index",
+          "Cut third-party API usage by an estimated 83%, from 520,000 to 88,000 credits a month, with staggered polling and rate limits",
+          "Built the full Next.js and TypeScript frontend of an AI video transcription platform and its CI/CD pipeline to AWS",
+          "Implemented stablecoin payments, stuck-purchase recovery and race-condition fixes on blockchain investment platforms",
         ],
       },
       {
         title: "Pod Lead & Full Stack Developer Intern",
         period: "Feb 2026 — Aug 2026",
         points: [
-          "Set up CI/CD pipelines across AWS, GCP and DigitalOcean",
-          "Built a real-time sync pipeline that kept 300+ live users in step with zero data loss",
+          "Re-architected a failing solar IoT platform into separate API and Celery worker servers connected through SQS, raising capacity from under 100 to 1,000+ users",
+          "Integrated solar inverter APIs, OAuth and Zoho CRM into a Django backend serving a mobile app and a Next.js dashboard",
+          "Led the build of a voice AI assistant for field technicians with Vertex AI, RAG and Django on GCP Cloud Run",
+          "Built the Django REST foundation of a construction management platform, with JWT and OTP login, role-based access, tests and automated deployment",
+          "Created a Scrapy and Playwright data pipeline for government policy documents that now covers 67 sources",
         ],
       },
       {
         title: "Full Stack Developer Intern",
         period: "Sep 2025 — Feb 2026",
         points: [
-          "Built an RBAC-secured Django platform",
-          "Aggregated data from 20+ government portals into one system",
+          "Developed the Laravel backend of a multi-tenant AI recruiting platform, with role-based workspaces, Stripe payments and Calendly scheduling",
+          "Integrated ElevenLabs avatar interviews and OpenAI candidate evaluation, then became the project’s technical lead",
+          "Cut email-processing latency by 80% with asynchronous Celery and Redis workers",
+          "Built Django REST APIs, LLM prompts and Stripe payments for an AI health-monitoring product",
         ],
       },
     ],
   },
   {
     company: "Educase India",
-    location: "Bengaluru (remote)",
+    location: "Hyderabad (remote)",
     span: "Aug 2025 — Jan 2026",
     roles: [
       {
         title: "Node.js Intern",
         period: "Aug 2025 — Jan 2026",
-        points: ["Built REST APIs with Node.js and Express, and made MySQL queries faster"],
+        points: [
+          "Migrated school ERP modules from PHP to Node.js and Express REST APIs, verifying parity and building missing endpoints",
+          "Optimized MySQL queries and added input validation to each migrated endpoint",
+        ],
       },
     ],
   },
   {
     company: "Jayadhi Limited",
-    location: "Bengaluru (remote)",
+    location: "Lancaster, UK (remote)",
     span: "Jun 2025 — Jul 2025",
     roles: [
       {
         title: "Full Stack Web Developer Intern",
         period: "Jun 2025 — Jul 2025",
-        points: ["Shipped features with React and Node.js"],
+        points: [
+          "Led a 6-person intern team that built a MERN learning platform with real-time Q&A, quizzes and AI document summaries",
+        ],
       },
     ],
   },
@@ -129,15 +143,15 @@ export const projects: Project[] = [
   {
     name: "ACPP — Adaptive Coding Practice Platform",
     summary:
-      "Generates a unique, reproducible variant of each problem for every student, runs code sandboxed in Docker behind a Redis queue, and returns verdicts instantly",
+      "Built a platform that gives each student a seeded, reproducible variant of every problem, runs Python, JavaScript, Java and C++ in a Docker sandbox, and grades submissions through a Redis queue",
     stack: ["Next.js", "PostgreSQL", "Docker", "Redis"],
-    badge: "Published paper",
+    badge: "Accepted paper",
     links: [],
   },
   {
     name: "Next Docs",
     summary:
-      "Real-time collaborative document editor with live cursors, conflict-free syncing, authentication and version history",
+      "Real-time collaborative document editor with live cursors, comments, sharing roles and Clerk authentication",
     stack: ["Next.js", "Liveblocks", "Clerk", "TypeScript"],
     links: [
       { label: "Live", href: "https://next-docs-beta.vercel.app" },
@@ -177,7 +191,7 @@ export const projects: Project[] = [
   {
     name: "The Celestial Observer",
     summary:
-      "Prayer times computed from the sun's position for 5,000+ cities, with a live Sehri and Iftar countdown, Hijri calendar and Qibla direction",
+      "Prayer times, Hijri date, Qibla and a Sehri and Iftar countdown from the AlAdhan API, with city or coordinate lookup",
     stack: ["Next.js", "TypeScript"],
     links: [
       { label: "Live", href: "https://thecelestialobserver.vercel.app" },
@@ -187,12 +201,12 @@ export const projects: Project[] = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Java", "PHP", "C", "SQL"] },
-  { group: "Frontend", items: ["Next.js", "React", "Redux", "Tailwind CSS", "Material UI", "NextAuth"] },
-  { group: "Backend", items: ["Node.js", "Express", "Django", "Laravel", "Celery", "Scrapy"] },
-  { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Prisma"] },
-  { group: "Cloud & DevOps", items: ["AWS", "GCP", "DigitalOcean", "Docker", "SQS", "CI/CD", "Git", "Linux", "Bash"] },
-  { group: "AI", items: ["Google Vertex AI", "RAG"] },
+  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL", "PHP", "Java"] },
+  { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS"] },
+  { group: "Backend", items: ["Django", "Django REST Framework", "Node.js", "Express", "Laravel", "Celery"] },
+  { group: "Data", items: ["PostgreSQL", "Redis", "MySQL", "MongoDB", "Prisma"] },
+  { group: "Cloud & DevOps", items: ["AWS", "GCP", "DigitalOcean", "Docker", "GitHub Actions", "Nginx", "Linux"] },
+  { group: "AI & Integrations", items: ["OpenAI", "Vertex AI", "RAG", "ElevenLabs", "Stripe", "Zoho CRM"] },
 ];
 
 // Newest first; "Ongoing" sits with the current year. `certification` marks
@@ -200,7 +214,7 @@ export const skills: { group: string; items: string[] }[] = [
 export const achievements: { title: string; detail: string; year: string; certification?: boolean }[] = [
   {
     title: "Research paper accepted",
-    detail: "Deterministic Problem Variant Generation for Adaptive Coding Practice Platforms",
+    detail: "Deterministic Problem Variant Generation for Adaptive Coding Practice Platforms, ICIDS 2026",
     year: "2026",
   },
   {
@@ -213,7 +227,7 @@ export const achievements: { title: string; detail: string; year: string; certif
   { title: "Oracle Certified Foundations Associate, SQL", detail: "Certification by Oracle", year: "2024", certification: true },
   {
     title: "HackSquad 2023 — Top 20 of 2,100+",
-    detail: "Also a Hacktoberfest contributor the same year",
+    detail: "Also a Hacktoberfest Level 4 contributor the same year",
     year: "2023",
   },
 ];
